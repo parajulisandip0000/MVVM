@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVVM Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #1f2933;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 48px auto;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        .card {
+            background: #eefbf3;
+            border-left: 4px solid #15803d;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 8px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr 1fr auto;
+            margin-bottom: 24px;
+        }
+
+        input,
+        button {
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input {
+            border: 1px solid #cbd5e1;
+        }
+
+        button {
+            border: 0;
+            background: #15803d;
+            color: white;
+            cursor: pointer;
+        }
+
+        .secondary-button {
+            background: #0f766e;
+        }
+
+        .danger-button {
+            background: #b91c1c;
+        }
+
+        .status {
+            min-height: 24px;
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .student-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .student-name {
+            font-weight: 700;
+        }
+
+        .student-subject {
+            color: #475569;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            li {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Simple MVVM Student App</h1>
+
+        <div class="card">
+            <strong>Model:</strong> Python stores the student data.<br>
+            <strong>View:</strong> this HTML shows the page.<br>
+            <strong>ViewModel:</strong> JavaScript connects the page to the data.
+        </div>
+
+        <p>
+            In MVVM, the <code>ViewModel</code> holds the page state and updates the
+            <code>View</code> when data changes.
+        </p>
+
+        <div class="grid">
+            <input id="nameInput" type="text" placeholder="Student name">
+            <input id="subjectInput" type="text" placeholder="Favorite subject">
+            <button id="addButton">Add Student</button>
+        </div>
+
+        <div id="statusMessage" class="status"></div>
+
+        <h2>Students</h2>
+        <ul id="studentList"></ul>
+    </main>
+
+    <script src="/viewmodel.js"></script>
+</body>
+</html>
